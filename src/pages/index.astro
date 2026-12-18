@@ -16,6 +16,7 @@ const attractions = [
 	{ name: 'Ice Caves', url: 'https://guidetoiceland.is/book-trips-holiday/day-tours/langjokull-tours', image: '2024/12/IceCave-1.png' },
 	{ name: 'Reykholt', url: 'https://www.south.is/en/destinations/towns/reykholt', image: '2024/12/Reykholt_2024.jpeg' },
 	{ name: 'Friðheimar', url: 'https://fridheimar.is/', image: '2024/12/Fridheimar-19.jpeg' },
+	{ name: 'Laugarás Lagoon', url: 'https://www.laugaraslagoon.is/is', image: '2026/12/LaugarasLagoon.webp' },
 ];
 ---
 
@@ -164,10 +165,11 @@ const attractions = [
 				<p>
 					From the majestic Gullfoss waterfall to the bubbling geothermal wonders of Geysir and the historic grounds of
 					Thingvellir, every moment promises to be a journey of discovery and wonder. Nearby, the charming town of
-					Selfoss beckons with its quaint shops and cultural delights, while the secret lagoon of Fludir offers a
-					secluded oasis of relaxation. How about an ice cave exploration or lunch in Reykholt while learning about farm
-					life in Iceland at Fridheimar, where they harness geothermal energy and use artificial lights to grow tomatoes
-					all year round.
+					Selfoss beckons with its quaint shops and cultural delights, while the historic Secret Lagoon in Fludir offers an
+					authentic geothermal bathing experience. For a more luxurious retreat, Laugarás Lagoon combines geothermal
+					bathing, beautiful riverside scenery and exceptional dining. How about exploring an ice cave or enjoying lunch at
+					Fridheimar in Reykholt, where you can learn how Icelandic farmers harness geothermal energy and artificial
+					lighting to grow tomatoes all year round?
 				</p>
 			</div>
 			<ul class="attractions">
@@ -473,15 +475,34 @@ const attractions = [
 		text-align: center;
 	}
 
+	/* A card left alone on the last row sits in the middle rather than on the left. */
+	@media (min-width: 960px) {
+		.attractions li:last-child:nth-child(3n + 1) {
+			grid-column: 2;
+		}
+	}
+
 	@media (max-width: 959px) {
 		.attractions {
 			grid-template-columns: repeat(2, 1fr);
+		}
+
+		.attractions li:last-child:nth-child(2n + 1) {
+			grid-column: 1 / -1;
+			justify-self: center;
+			width: calc(50% - 18px);
 		}
 	}
 
 	@media (max-width: 569px) {
 		.attractions {
 			grid-template-columns: 1fr;
+		}
+
+		.attractions li:last-child:nth-child(2n + 1) {
+			grid-column: auto;
+			justify-self: stretch;
+			width: auto;
 		}
 	}
 </style>
